@@ -1,6 +1,6 @@
 # ShopEase eCommerce Backend (Intern Task)
 
-A backend-driven eCommerce site built with **Node.js, Express, MongoDB, and EJS**. Static routing, dynamic database-driven pages, search, JWT authentication, adding products, and pagination — fully responsive for desktop and mobile.
+A backend-driven eCommerce site built with **Node.js, Express, MongoDB, and EJS**. Static routing, dynamic database-driven pages, search, JWT authentication, adding products, and pagination, fully responsive for desktop and mobile.
 
 ## Summary
 
