@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="admin-page">
+    <div class="page-header">
+      <h1>Manage Orders</h1>
+      <form method="GET" action="/admin/orders" class="search-form">
+        <select name="status" onchange="this.form.submit()">
+          <option value="">All Statuses</option>
+          <option value="pending" <%= status === 'pending' ? 'selected' : '' %>>Pending</option>
+          <option value="confirmed" <%= status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+          <option value="processing" <%= status === 'processing' ? 'selected' : '' %>>Processing</option>
+          <option value="shipped" <%= status === 'shipped' ? 'selected' : '' %>>Shipped</option>
+          <option value="delivered" <%= status === 'delivered' ? 'selected' : '' %>>Delivered</option>
+          <option value="cancelled" <%= status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(o => { %>
+            <tr>
+              <td>#<%= o._id.toString().slice(-8).toUpperCase() %></td>
+              <td>
+                <div><%= o.user?.name || 'Guest' %></div>
+                <small><%= o.user?.email || '' %></small>
+              </td>
+              <td><%= o.items.length %> item<%= o.items.length !== 1 ? 's' : '' %></td>
+              <td>$<%= o.total.toFixed(2) %></td>
+              <td>
+                <span class="badge badge-<%= o.orderStatus === 'delivered' ? 'success' : o.orderStatus === 'cancelled' ? 'danger' : o.orderStatus === 'shipped' ? 'info' : 'warning' %>"><%= o.orderStatus %></span>
+              </td>
+              <td><%= o.createdAt.toLocaleDateString() %></td>
+              <td>
+                <div class="action-buttons">
+                  <a href="/checkout/orders/<%= o._id %>" class="btn btn-sm" style="background: var(--color-muted); color: white;">View</a>
+                  <form method="POST" action="/admin/orders/<%= o._id %>/status" style="display: inline;">
+                    <select name="orderStatus" onchange="this.form.submit()">
+                      <option value="pending" <%= o.orderStatus === 'pending' ? 'selected' : '' %>>Pending</option>
+                      <option value="confirmed" <%= o.orderStatus === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+                      <option value="processing" <%= o.orderStatus === 'processing' ? 'selected' : '' %>>Processing</option>
+                      <option value="shipped" <%= o.orderStatus === 'shipped' ? 'selected' : '' %>>Shipped</option>
+                      <option value="delivered" <%= o.orderStatus === 'delivered' ? 'selected' : '' %>>Delivered</option>
+                      <option value="cancelled" <%= o.orderStatus === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                    </select>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <nav class="pagination">
+        <% if (page > 1) { %>
+          <a href="/admin/orders?page=<%= page - 1 %>&status=<%= status %>">&laquo; Prev</a>
+        <% } %>
+        <span>Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a href="/admin/orders?page=<%= page + 1 %>&status=<%= status %>">Next &raquo;</a>
+        <% } %>
+      </nav>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

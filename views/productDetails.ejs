@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<section class="section product-details">
+  <a href="/products" class="back-link">&laquo; Back to Products</a>
+
+  <div class="details-grid">
+    <img src="<%= product.image %>" alt="<%= product.name %>" class="details-image" />
+    <div class="details-info">
+      <h1><%= product.name %></h1>
+      <p class="category-tag"><%= product.category %></p>
+      <p class="price-large">$<%= product.price.toFixed(2) %></p>
+      <p class="stock <%= product.stock > 0 ? 'in-stock' : 'out-of-stock' %>">
+        <%= product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' %>
+      </p>
+      <p class="description"><%= product.description || 'No description available.' %></p>
+      
+      <% 
+        const isOwner = user && product.addedBy && product.addedBy.toString() === user._id.toString();
+        const isAdmin = user && user.role === 'admin';
+      %>
+      
+      <% if (isOwner || isAdmin) { %>
+        <div class="admin-actions" style="margin: 16px 0;">
+          <a href="/products/<%= product._id %>/edit" class="btn" style="background: var(--color-accent); color: white; margin-right: 8px;">Edit</a>
+          <form method="POST" action="/products/<%= product._id %>/delete" onsubmit="return confirm('Delete this product? This cannot be undone.')" style="display: inline;">
+            <button type="submit" class="btn" style="background: #c62828; color: white;">Delete</button>
+          </form>
+        </div>
+      <% } %>
+
+      <% if (user) { %>
+        <form method="POST" action="/cart/add/<%= product._id %>" class="add-to-cart-form">
+          <div class="quantity-selector">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="<%= Math.max(product.stock, 1) %>" <%= product.stock === 0 ? 'disabled' : '' %> required />
+          </div>
+          <button type="submit" class="btn btn-primary <%= product.stock === 0 ? 'disabled' : '' %>" <%= product.stock === 0 ? 'disabled' : '' %>>Add to Cart</button>
+        </form>
+      <% } else { %>
+        <p style="margin-top: 16px; color: var(--color-muted);"><a href="/login">Login to add items to cart</a></p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

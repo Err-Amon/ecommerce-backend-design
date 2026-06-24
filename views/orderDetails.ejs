@@ -1,0 +1,132 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="order-details-container">
+    <div class="page-header">
+      <h1>Order Details</h1>
+      <span class="badge badge-<%= order.orderStatus === 'delivered' ? 'success' : order.orderStatus === 'cancelled' ? 'danger' : order.orderStatus === 'shipped' ? 'info' : 'warning' %>">
+        <%= order.orderStatus %>
+      </span>
+    </div>
+
+    <div class="order-details-grid">
+      <div class="order-info-section">
+        <h3>Order Information</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Order Number</label>
+            <span>#<%= order._id.toString().slice(-8).toUpperCase() %></span>
+          </div>
+          <div class="info-item">
+            <label>Order Date</label>
+            <span><%= order.createdAt.toLocaleDateString() %></span>
+          </div>
+          <div class="info-item">
+            <label>Payment Method</label>
+            <span><%= order.paymentMethod === 'cod' ? 'Cash on Delivery' : order.paymentMethod %></span>
+          </div>
+          <div class="info-item">
+            <label>Payment Status</label>
+            <span class="badge badge-<%= order.paymentStatus === 'paid' ? 'success' : 'warning' %>"><%= order.paymentStatus %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-info-section">
+        <h3>Shipping Address</h3>
+        <div class="address-display">
+          <p><%= order.shippingAddress.fullName %></p>
+          <p><%= order.shippingAddress.addressLine1 %></p>
+          <% if (order.shippingAddress.addressLine2) { %>
+            <p><%= order.shippingAddress.addressLine2 %></p>
+          <% } %>
+          <p><%= order.shippingAddress.city %>, <%= order.shippingAddress.state %> <%= order.shippingAddress.postalCode %></p>
+          <p><%= order.shippingAddress.country %></p>
+          <p>Phone: <%= order.shippingAddress.phone %></p>
+        </div>
+      </div>
+
+      <% if (order.billingAddress && order.billingAddress !== order.shippingAddress) { %>
+      <div class="order-info-section">
+        <h3>Billing Address</h3>
+        <div class="address-display">
+          <p><%= order.billingAddress.fullName %></p>
+          <p><%= order.billingAddress.addressLine1 %></p>
+          <% if (order.billingAddress.addressLine2) { %>
+            <p><%= order.billingAddress.addressLine2 %></p>
+          <% } %>
+          <p><%= order.billingAddress.city %>, <%= order.billingAddress.state %> <%= order.billingAddress.postalCode %></p>
+          <p><%= order.billingAddress.country %></p>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="order-items-section">
+      <h3>Order Items</h3>
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% order.items.forEach(item => { %>
+              <tr>
+                <td>
+                  <div class="product-cell">
+                    <img src="<%= item.image %>" alt="<%= item.name %>" />
+                    <span><%= item.name %></span>
+                  </div>
+                </td>
+                <td>$<%= item.price.toFixed(2) %></td>
+                <td><%= item.quantity %></td>
+                <td>$<%= (item.price * item.quantity).toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="order-totals-section">
+      <div class="totals-breakdown">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span>$<%= order.subtotal.toFixed(2) %></span>
+        </div>
+        <div class="total-row">
+          <span>Shipping</span>
+          <span><%= order.shippingCost === 0 ? 'Free' : '$' + order.shippingCost.toFixed(2) %></span>
+        </div>
+        <div class="total-row">
+          <span>Tax (8%)</span>
+          <span>$<%= order.tax.toFixed(2) %></span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total</span>
+          <span>$<%= order.total.toFixed(2) %></span>
+        </div>
+      </div>
+    </div>
+
+    <% if (order.orderStatus === 'pending' || order.orderStatus === 'confirmed') { %>
+      <div class="order-actions">
+        <form method="POST" action="/checkout/orders/<%= order._id %>/cancel" onsubmit="return confirm('Are you sure you want to cancel this order?')">
+          <button type="submit" class="btn" style="background: #c62828; color: white;">Cancel Order</button>
+        </form>
+        <a href="/products" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    <% } else { %>
+      <div class="order-actions">
+        <a href="/products" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

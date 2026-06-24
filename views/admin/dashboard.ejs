@@ -1,0 +1,165 @@
+<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="admin-dashboard">
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div class="stat-value"><%= stats.totalUsers %></div>
+        <div class="stat-label">Total Users</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: #2196F3;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <div class="stat-value"><%= stats.totalProducts %></div>
+        <div class="stat-label">Total Products</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: #FF9800;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12h-9"></path><path d="M12 6v6h4"></path><path d="M21 21v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6"></path></svg>
+        </div>
+        <div class="stat-value"><%= stats.totalOrders %></div>
+        <div class="stat-label">Total Orders</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: #4CAF50;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </div>
+        <div class="stat-value">$<%= stats.totalRevenue %></div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: #FF5722;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><line x1="12" y1="9" x2="12" y2="21"></path></svg>
+        </div>
+        <div class="stat-value"><%= stats.lowStockCount %></div>
+        <div class="stat-label">Low Stock Products</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" style="color: #9E9E9E;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><line x1="4" y1="4" x2="20" y2="20"></path></svg>
+        </div>
+        <div class="stat-value"><%= stats.outOfStockCount %></div>
+        <div class="stat-label">Out of Stock</div>
+      </div>
+    </div>
+
+    <div class="dashboard-sections">
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h2>Low Stock Products</h2>
+          <a href="/admin/products" class="btn" style="background: var(--color-muted); color: white; font-size: 0.85rem;">View All</a>
+        </div>
+        <% if (lowStockProducts.length === 0) { %>
+          <p class="empty-state">No low stock products.</p>
+        <% } else { %>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% lowStockProducts.forEach(p => { %>
+                  <tr>
+                    <td>
+                      <div class="product-cell">
+                        <img src="<%= p.image %>" alt="<%= p.name %>" />
+                        <span><%= p.name %></span>
+                      </div>
+                    </td>
+                    <td><%= p.stock %></td>
+                    <td><span class="badge badge-warning">Low Stock</span></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h2>Recent Orders</h2>
+          <a href="/admin/orders" class="btn" style="background: var(--color-muted); color: white; font-size: 0.85rem;">View All</a>
+        </div>
+        <% if (recentOrders.length === 0) { %>
+          <p class="empty-state">No recent orders.</p>
+        <% } else { %>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentOrders.forEach(o => { %>
+                  <tr>
+                    <td>#<%= o._id.toString().slice(-8).toUpperCase() %></td>
+                    <td><%= o.user?.name || 'Guest' %></td>
+                    <td>$<%= o.total.toFixed(2) %></td>
+                    <td><span class="badge badge-<%= o.orderStatus === 'delivered' ? 'success' : o.orderStatus === 'cancelled' ? 'danger' : 'info' %>"><%= o.orderStatus %></span></td>
+                    <td><%= o.createdAt.toLocaleDateString() %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="dashboard-section">
+        <div class="section-header">
+          <h2>Recent Users</h2>
+          <a href="/admin/users" class="btn" style="background: var(--color-muted); color: white; font-size: 0.85rem;">View All</a>
+        </div>
+        <% if (recentUsers.length === 0) { %>
+          <p class="empty-state">No recent users.</p>
+        <% } else { %>
+          <div class="table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentUsers.forEach(u => { %>
+                  <tr>
+                    <td><%= u.name %></td>
+                    <td><%= u.email %></td>
+                    <td><span class="badge badge-<%= u.role === 'admin' ? 'info' : 'secondary' %>"><%= u.role %></span></td>
+                    <td><%= u.createdAt.toLocaleDateString() %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

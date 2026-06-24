@@ -1,0 +1,165 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <h1>Checkout</h1>
+
+  <% if (error) { %>
+    <div class="alert alert-error" style="margin-bottom: 24px;"><%= error %></div>
+  <% } %>
+
+  <div class="checkout-container">
+    <div class="checkout-form-section">
+      <h2>Shipping Address</h2>
+      
+      <form method="POST" action="/checkout" class="card-form" id="checkoutForm">
+        <div class="form-row">
+          <label>Full Name
+            <input type="text" name="fullName" required />
+          </label>
+          <label>Phone
+            <input type="tel" name="phone" required />
+          </label>
+        </div>
+
+        <label>Address Line 1
+          <input type="text" name="addressLine1" required />
+        </label>
+
+        <label>Address Line 2 (Optional)
+          <input type="text" name="addressLine2" />
+        </label>
+
+        <div class="form-row">
+          <label>City
+            <input type="text" name="city" required />
+          </label>
+          <label>State / Province
+            <input type="text" name="state" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Postal / ZIP Code
+            <input type="text" name="postalCode" required />
+          </label>
+          <label>Country
+            <input type="text" name="country" value="USA" required />
+          </label>
+        </div>
+
+        <hr style="margin: 24px 0; border-color: var(--color-border);" />
+
+        <h3>Billing Address</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 16px;">
+          <input type="checkbox" name="billingSameAsShipping" checked onchange="toggleBillingAddress(this)" />
+          <span>Same as shipping address</span>
+        </label>
+
+        <div id="billingAddressFields" style="display: none;">
+          <div class="form-row">
+            <label>Full Name
+              <input type="text" name="billingFullName" />
+            </label>
+            <label>Phone
+              <input type="tel" name="billingPhone" />
+            </label>
+          </div>
+
+          <label>Address Line 1
+            <input type="text" name="billingAddressLine1" />
+          </label>
+
+          <label>Address Line 2 (Optional)
+            <input type="text" name="billingAddressLine2" />
+          </label>
+
+          <div class="form-row">
+            <label>City
+              <input type="text" name="billingCity" />
+            </label>
+            <label>State / Province
+              <input type="text" name="billingState" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Postal / ZIP Code
+              <input type="text" name="billingPostalCode" />
+            </label>
+            <label>Country
+              <input type="text" name="billingCountry" value="USA" />
+            </label>
+          </div>
+        </div>
+
+        <hr style="margin: 24px 0; border-color: var(--color-border);" />
+
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="cod" checked />
+            <div class="payment-option-content">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12h-9"></path><path d="M12 6v6h4"></path><path d="M21 21v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6"></path></svg>
+              <span>Cash on Delivery</span>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px; font-size: 1.1rem; padding: 16px;">
+          Place Order - $<%= total %>
+        </button>
+      </form>
+    </div>
+
+    <div class="checkout-summary">
+      <div class="card-form order-summary">
+        <h2>Order Summary</h2>
+        
+        <div class="order-items">
+          <% cartItems.forEach(item => { %>
+            <div class="order-item">
+              <img src="<%= item.product.image %>" alt="<%= item.product.name %>" />
+              <div class="order-item-details">
+                <span><%= item.product.name %></span>
+                <span>Qty: <%= item.quantity %></span>
+              </div>
+              <span class="order-item-price">$<%= (item.product.price * item.quantity).toFixed(2) %></span>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>$<%= subtotal %></span>
+          </div>
+          <div class="total-row">
+            <span>Shipping</span>
+            <span><%= parseFloat(shippingCost) === 0 ? 'Free' : '$' + shippingCost %></span>
+          </div>
+          <div class="total-row">
+            <span>Tax (8%)</span>
+            <span>$<%= tax %></span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span>$<%= total %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+
+<script>
+function toggleBillingAddress(checkbox) {
+  const billingFields = document.getElementById('billingAddressFields');
+  if (checkbox.checked) {
+    billingFields.style.display = 'none';
+  } else {
+    billingFields.style.display = 'block';
+  }
+}
+</script>

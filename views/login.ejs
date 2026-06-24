@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="section form-section narrow">
+  <h1>Login</h1>
+
+  <% if (error) { %>
+    <p class="alert alert-error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/login" class="card-form">
+    <input type="hidden" name="next" value="<%= next %>" />
+
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+
+  <p class="form-footer-link">Don't have an account? <a href="/signup">Sign up</a></p>
+</section>
+
+<%- include('partials/footer') %>

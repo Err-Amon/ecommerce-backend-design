@@ -1,0 +1,97 @@
+<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="admin-page">
+    <div class="page-header">
+      <h1>Manage Products</h1>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <form method="GET" action="/admin/products" class="search-form" style="display: flex; gap: 8px;">
+          <input type="text" name="search" placeholder="Search products..." value="<%= search %>" style="width: 250px;" />
+          <button type="submit" class="btn btn-primary">Search</button>
+          <% if (search) { %>
+            <a href="/admin/products" class="btn" style="background: var(--color-muted); color: white;">Clear</a>
+          <% } %>
+        </form>
+        <a href="/products/add" class="btn btn-primary">Add Product</a>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Added By</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(p => { %>
+            <tr>
+              <td>
+                <img src="<%= p.image %>" alt="<%= p.name %>" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;" />
+              </td>
+              <td><%= p.name %></td>
+              <td><%= p.category %></td>
+              <td>$<%= p.price.toFixed(2) %></td>
+              <td>
+                <span class="badge <%= p.stock === 0 ? 'badge-danger' : p.stock < 10 ? 'badge-warning' : 'badge-success' %>">
+                  <%= p.stock === 0 ? 'Out of Stock' : p.stock < 10 ? 'Low Stock' : 'In Stock' %>
+                </span>
+              </td>
+              <td><%= p.addedBy?.name || 'N/A' %></td>
+              <td>
+                <span class="badge badge-<%= p.featured ? 'info' : 'secondary' %>"><%= p.featured ? 'Featured' : 'Normal' %></span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <a href="/products/<%= p._id %>/edit" class="btn btn-sm" style="background: var(--color-accent); color: white;">Edit</a>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteProduct('<%= p._id %>', '<%= p.name %>')">Delete</button>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <nav class="pagination">
+        <% if (page > 1) { %>
+          <a href="/admin/products?page=<%= page - 1 %>&search=<%= search %>">&laquo; Prev</a>
+        <% } %>
+        <span>Page <%= page %> of <%= totalPages %></span>
+        <% if (page < totalPages) { %>
+          <a href="/admin/products?page=<%= page + 1 %>&search=<%= search %>">Next &raquo;</a>
+        <% } %>
+      </nav>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
+
+<script>
+function deleteProduct(productId, productName) {
+  if (confirm(`Delete product "${productName}"? This cannot be undone.`)) {
+    fetch(`/admin/products/${productId}/delete`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        location.reload();
+      } else {
+        alert(data.error || 'Error deleting product');
+      }
+    })
+    .catch(err => alert('Error deleting product'));
+  }
+}
+</script>

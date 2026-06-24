@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+
+<section class="section form-section">
+  <h1>Edit Product</h1>
+
+  <% if (error) { %>
+    <p class="alert alert-error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/products/<%= values._id %>/edit" class="card-form" enctype="multipart/form-data">
+    <label>Product Name
+      <input type="text" name="name" value="<%= values.name || '' %>" required />
+    </label>
+
+    <label>Price (USD)
+      <input type="number" name="price" min="0" step="0.01" value="<%= values.price || '' %>" required />
+    </label>
+
+    <label>Category
+      <input type="text" name="category" value="<%= values.category || '' %>" required />
+    </label>
+
+    <label>Product Image
+      <% if (values.image && !values.image.includes('placeholder')) { %>
+        <div style="margin-bottom: 8px;">
+          <img src="<%= values.image %>" alt="Current image" style="max-width: 200px; max-height: 150px; border-radius: 8px;" />
+          <p style="font-size: 0.85rem; color: var(--color-muted);">Current image</p>
+        </div>
+      <% } %>
+      <input type="file" name="image" accept="image/jpeg,image/jpg,image/png,image/webp" />
+      <small>Leave empty to keep current image. Max 5MB. Supported: JPG, PNG, WebP</small>
+    </label>
+
+    <label>Stock Quantity
+      <input type="number" name="stock" min="0" value="<%= values.stock || 0 %>" />
+    </label>
+
+    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+      <input type="checkbox" name="featured" <%= values.featured ? 'checked' : '' %> />
+      <span>Featured Product (shows on home page)</span>
+    </label>
+
+    <label>Description
+      <textarea name="description" rows="4"><%= values.description || '' %></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-primary">Update Product</button>
+    <a href="/products/<%= values._id %>" class="btn" style="background: var(--color-muted); color: white;">Cancel</a>
+  </form>
+  
+  <form method="POST" action="/products/<%= values._id %>/delete" onsubmit="return confirm('Delete this product? This cannot be undone.')" class="delete-form">
+    <button type="submit" class="btn" style="background: #c62828; color: white; margin-top: 12px;">Delete Product</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

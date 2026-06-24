@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Welcome to ShopEase</h1>
+  <p>Quality products, great prices, delivered fast.</p>
+  <a href="/products" class="btn btn-primary">Shop Now</a>
+</section>
+
+<section class="section">
+  <h2>Featured Products</h2>
+
+  <% if (featured.length === 0) { %>
+    <p class="empty-state">No featured products yet. Run the seed script or mark products as featured.</p>
+  <% } else { %>
+    <div class="product-grid">
+      <% featured.forEach(p => { %>
+        <a href="/products/<%= p._id %>" class="product-card">
+          <img src="<%= p.image %>" alt="<%= p.name %>" />
+          <div class="product-card-body">
+            <h3><%= p.name %></h3>
+            <p class="price">$<%= p.price.toFixed(2) %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

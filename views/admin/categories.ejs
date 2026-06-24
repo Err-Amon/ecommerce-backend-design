@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="admin-page">
+    <div class="page-header">
+      <h1>Categories</h1>
+      <a href="/products/add" class="btn btn-primary">Add Product</a>
+    </div>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Product Count</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% categories.forEach(c => { %>
+            <tr>
+              <td><%= c._id %></td>
+              <td><%= c.count %></td>
+              <td>
+                <a href="/products?category=<%= encodeURIComponent(c._id) %>" class="btn btn-sm" style="background: var(--color-muted); color: white;">View Products</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <h3>Category Statistics</h3>
+      <p>Categories are automatically created from product data. To add a new category, simply add a product with that category name.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

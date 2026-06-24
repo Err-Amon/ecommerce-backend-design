@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="confirmation-container">
+    <div class="confirmation-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    </div>
+    <h1>Thank You for Your Order!</h1>
+    <p class="confirmation-message">Your order has been placed successfully.</p>
+    
+    <div class="order-info">
+      <p><strong>Order Number:</strong> #<%= order._id.toString().slice(-8).toUpperCase() %></p>
+      <p><strong>Order Date:</strong> <%= order.createdAt.toLocaleDateString() %></p>
+      <p><strong>Total:</strong> $<%= order.total.toFixed(2) %></p>
+    </div>
+
+    <div class="confirmation-actions">
+      <a href="/checkout/orders/<%= order._id %>" class="btn btn-primary">View Order Details</a>
+      <a href="/products" class="btn" style="background: var(--color-muted); color: white;">Continue Shopping</a>
+    </div>
+
+    <p style="margin-top: 24px; color: var(--color-muted); font-size: 0.9rem;">
+      A confirmation email would be sent to your registered email address.
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

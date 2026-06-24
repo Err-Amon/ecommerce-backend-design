@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<section class="section form-section narrow">
+  <h1>My Profile</h1>
+
+  <% if (success) { %>
+    <p class="alert alert-success"><%= success %></p>
+  <% } %>
+
+  <% if (error) { %>
+    <p class="alert alert-error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/profile" class="card-form" enctype="multipart/form-data">
+    <label>Profile Picture
+      <% if (user.profileImage) { %>
+        <div style="margin-bottom: 12px;">
+          <img src="<%= user.profileImage %>" alt="Current profile picture" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-border);" />
+          <p style="font-size: 0.85rem; color: var(--color-muted); margin-top: 4px;">Current picture</p>
+        </div>
+      <% } %>
+      <input type="file" name="profileImage" accept="image/jpeg,image/jpg,image/png,image/webp" />
+      <small>Upload a profile picture (max 2MB). Supported formats: JPG, PNG, WebP</small>
+    </label>
+
+    <label>Full Name
+      <input type="text" name="name" value="<%= user.name %>" required />
+    </label>
+
+    <label>Email
+      <input type="email" name="email" value="<%= user.email %>" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Update Profile</button>
+  </form>
+
+  <hr style="margin: 24px 0; border-color: var(--color-border);" />
+
+  <h3>Change Password</h3>
+  <form method="POST" action="/profile/password" class="card-form">
+    <label>Current Password
+      <input type="password" name="currentPassword" required />
+    </label>
+
+    <label>New Password
+      <input type="password" name="newPassword" minlength="6" required />
+    </label>
+
+    <label>Confirm New Password
+      <input type="password" name="confirmPassword" minlength="6" required />
+    </label>
+
+    <button type="submit" class="btn btn-primary">Change Password</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>
